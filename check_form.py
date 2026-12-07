@@ -60,7 +60,13 @@ def main() -> int:
         )
         page = browser.pages[0] if browser.pages else browser.new_page()
         try:
-            page.goto(CREATE_URL, wait_until="domcontentloaded")
+            try:
+                page.goto(CREATE_URL, wait_until="domcontentloaded")
+            except Exception as exc:  # noqa: BLE001 - network/proxy failure
+                report["status"] = "ERROR"
+                report["notes"].append(f"Could not load the form page: {exc}")
+                print(f"ERROR — could not load the form page: {exc}")
+                return 3
             page.wait_for_timeout(5000)
             url = page.url
             body = page.locator("body").inner_text(timeout=5000).lower()

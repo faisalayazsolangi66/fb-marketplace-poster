@@ -38,7 +38,9 @@ CSV rows matching its own city — outlets never post each other's products.
 2. **Step 1 — Product database:** your CSVs live in the `database/`
    folder. The vanity file is already there. To add a new one, press
    **Upload new CSV…** and pick the file — it is copied into the
-   database and appears in the list. Pick the one you want to post from.
+   database and appears in the list. **The CSV you pick here is the one
+   used when you press Start** — the app shows its name in the log when
+   a run begins, so you always know which file is posting.
 3. **Step 2 — Outlet:** pick the outlet. First time for an outlet, press
    **Facebook login** and log in to that outlet's Facebook account in the
    browser window that opens. The login is saved — you do it once.
@@ -47,6 +49,40 @@ CSV rows matching its own city — outlets never post each other's products.
    tomorrow from exactly where it stopped.
 5. Press **Start posting**. Watch the progress and the log. Press **Stop**
    any time — progress is saved.
+
+## Dashboard (reporting)
+
+The **Dashboard** tab shows, one row per outlet: which CSV it uses, how
+many products there are, how many are posted, how many went up today,
+how many are left, how many failed, and the per-day limit. Click an
+outlet row to see its posted listings with their Marketplace links
+(double-click a link to copy it). **Export report (CSV)…** saves the
+whole report to a file you can share or keep.
+
+## Facebook keeps changing its form — how this stays working
+
+Facebook renames its Marketplace categories and moves fields around.
+Two things protect against that:
+
+1. **Smart categories.** The app does not trust one fixed category name.
+   It tries, in order: Vanities → Bathroom Vanities → Furniture →
+   Home Goods → Bathroom, and uses the first one Facebook actually
+   offers. The list is in `config.json` (`category_candidates`) — add a
+   name there if Facebook introduces a new one.
+2. **Daily form check.** A scheduled check loads the real Marketplace
+   create-listing form and compares its fields (Title, Price,
+   Description, Condition, Category, Location, Publish, photo upload)
+   with what the code expects (`check_form.py`). If Facebook changed
+   something, the code is updated and pushed to GitHub, and you are told
+   to rebuild the exe. That is the fix for the old problem where a
+   Facebook update crashed the script with no warning.
+
+GitHub repo (the code lives here — pull or download to rebuild):
+https://github.com/faisalayazsolangi66/fb-marketplace-poster
+
+Rebuild after an update: copy the changed files (or `git pull` if you
+cloned it), run `build.bat` again, and copy the new `dist\FBPoster.exe`
+to the outlet PCs.
 
 ## If it crashes or stops
 
