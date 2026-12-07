@@ -1,0 +1,16 @@
+{
+  "address_filter": "",
+  "category": "Furniture",
+  "condition_map": {
+    "0": "New",
+    "1": "Used - Like New",
+    "2": "Used - Good",
+    "New": "New"
+  },
+  "csv": "database/FB_Poster_Vanities_3.23.26.csv",
+  "default_location_suffix": ", Georgia",
+  "name": "Template outlet \u2014 copy this file, rename it, change name/csv/address_filter",
+  "profile_dir": "",
+  "state_file": "",
+  "daily_limit": 5
+}

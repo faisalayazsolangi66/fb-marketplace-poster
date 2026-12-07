@@ -1,0 +1,16 @@
+{
+  "address_filter": "Roswell",
+  "category": "Furniture",
+  "condition_map": {
+    "0": "New",
+    "1": "Used - Like New",
+    "2": "Used - Good",
+    "New": "New"
+  },
+  "csv": "database/FB_Poster_Vanities_3.23.26.csv",
+  "default_location_suffix": ", Georgia",
+  "name": "Roswell outlet",
+  "profile_dir": "fb-profile-roswell",
+  "state_file": "state-roswell.json",
+  "daily_limit": 5
+}

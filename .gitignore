@@ -1,0 +1,21 @@
+# Facebook sessions (each PC logs in itself)
+fb-profile-*/
+# Per-outlet progress (lives on each PC)
+state-*.json
+settings.json
+poster.log
+# Downloaded photos and failure screenshots
+images/
+screenshots/
+# Portable browser folder (built by build.bat)
+browsers/
+# Product data — each PC uploads its own CSVs via the app
+database/
+# Build outputs
+dist/
+build/
+*.spec
+__pycache__/
+*.pyc
+# Form monitor report (regenerated each check)
+form-check-report.json
